@@ -1,0 +1,15 @@
+# your local settings (copy config.example.yaml to config.yaml)
+config.yaml
+# imaging data, models and intermediate outputs live outside the repository
+*.nii
+*.nii.gz
+*.mat
+outputs/
+derivatives/
+# Python / OS
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.DS_Store
+.idea/

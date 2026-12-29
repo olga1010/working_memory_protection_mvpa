@@ -1,0 +1,47 @@
+# All paths and study settings for every script (Python and MATLAB).
+#
+#   1. Copy this file to config.yaml (config.yaml is ignored by git, so your paths stay private).
+#   2. Replace each /path/to/... with a full path on your computer.
+#      On Windows use forward slashes: C:/Users/you/MERTON_DATA
+#
+# Keep the simple format: "key: value", one level of indentation (two spaces), lists in [ ].
+# MATLAB reads this file with a small built-in reader that understands only that.
+
+paths:
+  # data folder: sub-XX/<func_folder>/ holds the preprocessed EPIs (rarsub-XX_bold_runN.nii), rp_*.txt and the models
+  data_root: /path/to/MERTON_DATA
+  # three-epoch onset files: S<n>/S<n>_run<r>_threeEpoch_designMatrix.csv (GLM and simulations only)
+  onsets_dir: /path/to/glm_threeEpoch_onsets
+  # ROI masks in each participant's EPI space: sub-XX/rwEvDsMD_*.nii, V1_both_sides.nii
+  rois_dir: /path/to/subject_rois
+  # where all outputs are written (decoding, crossnobis, group statistics, simulations)
+  outputs: /path/to/outputs
+  # only for tools/build_openneuro_derivatives.py and the scrub tools: your local copy of the OpenNeuro dataset
+  openneuro_dataset: /path/to/openneuro_dataset
+  # only for tools/copy_first_level_models.py
+  copy_source: /path/to/MERTON_DATA
+  copy_destination: /path/to/external_disk/MERTON_DATA
+
+# folder inside sub-XX with the EPIs and models
+func_folder: func
+# model folders are <prefix><run>: written by the GLM, read by decoding and the tools
+model_folder_prefix: SPM_Run
+
+# final sample (N = 22), 8 runs each
+subjects: [sub-02, sub-03, sub-04, sub-05, sub-06, sub-08, sub-09, sub-10, sub-11, sub-13, sub-14, sub-15, sub-17, sub-18, sub-19, sub-20, sub-21, sub-22, sub-24, sub-26, sub-27, sub-28]
+n_runs: 8
+# participants with fewer runs, e.g. {sub-XX: 7}
+runs_exceptions: {}
+
+# participant(s) left out in the robustness analysis (Supplementary Table S1)
+robustness_exclude: [sub-20]
+# whose onset files give the trial timings for the simulations
+simulation_design_subject: S20
+# CPU cores for decoding, crossnobis and simulations
+n_cores: 2
+
+openneuro:
+  source_doi: https://doi.org/10.18112/openneuro.dsXXXXXX.vX.X.X
+  code_url: https://github.com/<your-username>/working_memory_protection_mvpa
+  # text that must not appear in shared SPM.mat files, e.g. your user name
+  private_strings: [Users]

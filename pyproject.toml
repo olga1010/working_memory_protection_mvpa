@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wmmvpa"
+version = "1.0.0"
+description = "Analysis code for 'The behaviour bends, the code holds': category information in the multiple-demand network across graded interruption of working memory"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "nilearn",
+    "nibabel",
+    "joblib",
+    "pingouin",
+    "statsmodels",
+    "matplotlib",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
